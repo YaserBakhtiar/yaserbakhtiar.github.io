@@ -40,7 +40,7 @@
   const tablist = resume.querySelector('.resume-nav');
   const tabs = [...tablist.querySelectorAll('a')];
   const panels = new Map([...resume.querySelectorAll('[data-pane]')].map(panel => [panel.id, panel]));
-  const layout = window.matchMedia('(max-width:44rem)');
+  const layout = window.matchMedia('(max-width:56rem)');
   let selected;
   let keepPaneOnLanguageChange = false;
   function setOrientation() {
