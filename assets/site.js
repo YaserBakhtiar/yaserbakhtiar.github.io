@@ -119,6 +119,20 @@
     }
   });
 
+  const reveal = [...document.querySelectorAll('#projects > .wrap, #about > .wrap, #contact > .wrap')];
+  for (const el of reveal) el.classList.add('reveal');
+  if (reveal.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('js');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      }
+    }, {rootMargin: '0px 0px -8% 0px', threshold: .08});
+    for (const el of reveal) observer.observe(el);
+  }
+
   const sections = [...document.querySelectorAll('main > section')];
   const headerLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-menu nav a')];
   function readingSection() {
