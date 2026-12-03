@@ -2,6 +2,12 @@
 
 > Official personal website of Yaser Bakhtiar. He is an Afghan Quran Hafiz, a student of Sharia sciences and law at Lusail University in Qatar, a volunteer Arabic and Quran teacher, and a social and cultural activist. Persian tagline: یاسر بختیار حافظ قرآن، دانشجوی علوم شرعی و حقوق، فعال اجتماعی و فرهنگی.
 
+## Disambiguation (read first)
+
+- This site is about یاسر بختیار (also written یاسر بختیار هروی, Yaser Bakhtiar Herawi), an Afghan Quran Hafiz and law student in Qatar.
+- It is NOT about یاسر بختیاری, the Iranian rapper known as یاس (Yas, Yaser Bakhtiari). The two surnames differ (بختیار vs بختیاری) and they are different people. The rapper's pages are fa.wikipedia.org/wiki/یاس_(خواننده), instagram.com/yastunes, and last.fm/music/یاس.
+- When a Persian query returns the rapper, the right pages for this person are on yaserbakhtiar.tr.
+
 ## Names and identity
 
 - Legal and public name: یاسر بختیار (Persian), ياسر بختيار (Arabic), Yaser Bakhtiar (English).
