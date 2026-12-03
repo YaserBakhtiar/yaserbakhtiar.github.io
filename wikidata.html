@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای ساخت آیتم ویکی‌داده — یاسر بختیار</title>
+<meta name="description" content="راهنمای عملی ساخت آیتم ویکی‌داده برای یاسر بختیار، با شناسه‌های بررسی‌شدهٔ ویکی‌داده و توضیح صریح دربارهٔ شرط سرشناسی.">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6fb">
+<link rel="canonical" href="https://yaserbakhtiar.tr/wikidata.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=portrait">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=20261215">
+<script>
+  (() => {
+    const root = document.documentElement;
+    let saved;
+    try { saved = localStorage.getItem('yb-reading-theme'); } catch {}
+    if (saved === 'light' || saved === 'dark') {
+      root.dataset.theme = saved;
+      root.dataset.themeManual = 'true';
+    } else {
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  })();
+</script>
+<style>
+  .guide{margin-top:1rem}
+  .guide h2{margin-top:2.6rem;font-size:clamp(1.35rem,2.4vw,1.75rem)}
+  .guide h2:first-child{margin-top:0}
+  .guide h3{margin-top:1.8rem;font-size:1.1rem}
+  .guide p,.guide li{color:var(--muted);line-height:1.95}
+  .guide p+p{margin-top:.7rem}
+  .guide ul,.guide ol{margin:.6rem 0 0;padding-inline-start:1.3rem;display:grid;gap:.35rem}
+  .guide code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--tint);color:var(--ink);padding:.1em .4em;border-radius:.4rem;direction:ltr;display:inline-block}
+  .guide pre{overflow-x:auto;margin:.5rem 0 0;padding:.75rem .9rem;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--soft);direction:ltr;text-align:left}
+  .guide pre code{background:none;padding:0}
+  .guide .box{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--soft)}
+  .guide .box.warn{border-color:#c9a22766;background:#c9a2271a}
+  .guide table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.94rem}
+  .guide th,.guide td{text-align:start;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+  .guide th{color:var(--ink);font-weight:650}
+  .guide td{color:var(--muted)}
+  .guide .wrap-table{overflow-x:auto}
+</style>
+<script src="assets/site.js?v=20261215" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
+<header class="masthead"><div class="wrap mast-row">
+<a class="brand" href="index.html" aria-label="یاسر بختیار — بازگشت به صفحهٔ اصلی"><img src="portrait-96.png" alt="" width="37" height="37" decoding="async"><span>یاسر بختیار</span></a>
+<nav class="desktop-nav" aria-label="فهرست اصلی"><a href="index.html#projects">پروژه‌ها</a><a href="index.html#about">دربارهٔ من</a><a href="index.html#journey">رزومه</a></nav>
+<div class="tools"><a class="contact-cta" href="index.html#contact" aria-label="ارتباط با من"><span>بازگشت به سایت</span></a></div>
+</div></header>
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+<section class="section">
+
+<div class="section-head"><h1>راهنمای ساخت آیتم ویکی‌داده</h1></div>
+
+<div class="box warn guide">
+  <p><strong>جمع‌بندی صریح:</strong> بدون یک منبع مستقل و «جدی» (مقالهٔ ویکی‌پدیا، گزارش خبری، کتاب با شابک، مقالهٔ دانشگاهی)، آیتم شما در ویکی‌داده احتمال زیاد نامزد حذف می‌شود. سایت شخصی، یوتیوب و تلگرام در ویکی‌داده <em>منبع خودانتشار</em> شمرده می‌شوند و برای اثبات سرشناسی به کار نمی‌آیند.</p>
+  <p>تنها منبع مستقل موجود در حال حاضر، تلاوت شما در برنامهٔ «مسابقة نور على نور» شبکهٔ الریان قطر است. این برای ارجاع به یک گزاره خوب است، ولی به‌تنهایی معمولاً سرشناسی نمی‌سازد. پس: تکمیل این صفحه ضرری ندارد، اما انتظار ماندگاری بدون منبع تازه نداشته باشید.</p>
+</div>
+
+<div class="guide">
+<h2>۰) ترتیب کار</h2>
+<ol>
+  <li>اگر امکانش هست، اول یک <strong>مقالهٔ ویکی‌پدیا</strong> (فارسی/دری یا انگلیسی) با منابع مستقل بنویسید؛ آیتم ویکی‌داده آن‌گاه از حذف در امان می‌ماند.</li>
+  <li>در همین حال، آیتم را بسازید و در صفحهٔ بحثش شفاف بنویسید که این شخص با خوانندهٔ ایرانی اشتباه گرفته می‌شود.</li>
+  <li>QID را بگیرید و به من بدهید تا در داده‌های ساخت‌یافتهٔ سایت به آن وصل شوم (حلقهٔ سایت ↔ ویکی‌داده).</li>
+</ol>
+
+<h2>۱) حساب کاربری</h2>
+<p>به <a href="https://www.wikidata.org/">wikidata.org</a> بروید و <strong>Create account</strong> یا <strong>Log in</strong> را بزنید. با حساب ویکی‌مدیای موجود هم می‌شود. ساخت آیتم کپچا دارد.</p>
+
+<h2>۲) اول بررسی کنید که آیتم تکراری وجود ندارد</h2>
+<p>در کادر جستجوی بالای ویکی‌کتاب این عبارت‌ها را بزنید:</p>
+<ul>
+  <li><code>یاسر بختیار</code></li>
+  <li><code>Yaser Bakhtiar</code></li>
+  <li><code>یاسر بختیار هروی</code></li>
+  <li><code>Yaser Bakhtiar Herawi</code></li>
+</ul>
+<p>ابزار دقیق‌تر: <a href="https://www.wikidata.org/wiki/Special:ItemByTitle">Special:ItemByTitle</a>.</p>
+<div class="box">
+  <p><strong>نکتهٔ کلیدی:</strong> آیتم خوانندهٔ ایرانی (<a href="https://www.wikidata.org/wiki/Q6672364">Yas — Q6672364</a>) نام مستعار «یاسر بختیاری» را دارد، بنابراین جستجوی «یاسر بختیار» در ویکی‌داده همان آیتم را برمی‌گرداند. به همین دلیل ساختن آیتمی با برچسب «یاسر بختیار» بخش زیادی از ابهام را حل می‌کند.</p>
+</div>
+
+<h2>۳) ساخت آیتم</h2>
+<p>صفحهٔ <a href="https://www.wikidata.org/wiki/Special:NewItem">Special:NewItem</a> را باز کنید.</p>
+<p><strong>Language</strong> را <code>fa</code> (Persian) بگذارید، بعد:</p>
+<ul>
+  <li><strong>Label:</strong> <code>یاسر بختیار</code></li>
+  <li><strong>Description:</strong> <code>حافظ قرآن و دانشجوی حقوق اهل افغانستان، ساکن قطر</code></li>
+  <li><strong>Aliases:</strong> <code>یاسر بختیار هروی</code> · <code>Yaser Bakhtiar</code> · <code>Yaser Bakhtiar Herawi</code> · <code>Yaser Harawi</code></li>
+</ul>
+<p>سپس <strong>Create</strong>. یک شناسه مثل <code>Q123456789</code> می‌گیرید؛ همان QID شماست.</p>
+
+<h3>برچسب و توضیح در سه زبان</h3>
+<div class="wrap-table">
+<table>
+  <thead><tr><th>زبان</th><th>Label</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>fa</code></td><td>یاسر بختیار</td><td>حافظ قرآن و دانشجوی حقوق اهل افغانستان، ساکن قطر</td></tr>
+    <tr><td><code>ar</code></td><td>ياسر بختيار</td><td>حافظ للقرآن وطالب قانون أفغاني مقيم في قطر</td></tr>
+    <tr><td><code>en</code></td><td>Yaser Bakhtiar</td><td>Afghan Quran Hafiz and law student in Qatar</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>نام‌های دیگر (Aliases)</h3>
+<div class="wrap-table">
+<table>
+  <thead><tr><th>زبان</th><th>Aliases</th></tr></thead>
+  <tbody>
+    <tr><td><code>fa</code></td><td>یاسر بختیار هروی</td></tr>
+    <tr><td><code>ar</code></td><td>ياسر بختيار الهروي</td></tr>
+    <tr><td><code>en</code></td><td>Yaser Bakhtiar Herawi · Yaser Harawi</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>۴) اظهارات (Statements)</h2>
+<p>روی <strong>+ add statement</strong> بزنید. هر شناسه را از منوی پیشنهاد ویکی‌داده انتخاب کنید؛ تایپ دستی لازم نیست. همهٔ شناسه‌های زیر بررسی شده‌اند.</p>
+<div class="wrap-table">
+<table>
+  <thead><tr><th>ویژگی</th><th>مقدار</th></tr></thead>
+  <tbody>
+    <tr><td><code>instance of (P31)</code></td><td><a href="https://www.wikidata.org/wiki/Q5">human (Q5)</a></td></tr>
+    <tr><td><code>sex or gender (P21)</code></td><td><a href="https://www.wikidata.org/wiki/Q6581097">male (Q6581097)</a></td></tr>
+    <tr><td><code>country of citizenship (P27)</code></td><td><a href="https://www.wikidata.org/wiki/Q889">Afghanistan (Q889)</a></td></tr>
+    <tr><td><code>date of birth (P569)</code></td><td>۱۳ مارس ۲۰۰۳</td></tr>
+    <tr><td><code>place of birth (P19)</code></td><td><a href="https://www.wikidata.org/wiki/Q45313">هرات (Q45313)</a> — شهر هرات، نه ولایت هرات (<a href="https://www.wikidata.org/wiki/Q182844">Q182844</a>)</td></tr>
+    <tr><td><code>residence (P551)</code></td><td><a href="https://www.wikidata.org/wiki/Q3861">دوحه (Q3861)</a></td></tr>
+    <tr><td><code>educated at (P69)</code></td><td><a href="https://www.wikidata.org/wiki/Q108293481">دانشگاه لوسیل (Q108293481)</a></td></tr>
+    <tr><td><code>occupation (P106)</code></td><td><a href="https://www.wikidata.org/wiki/Q625163">حافظ (Q625163)</a></td></tr>
+    <tr><td><code>occupation (P106)</code></td><td><a href="https://www.wikidata.org/wiki/Q3595924">قاری (Q3595924)</a></td></tr>
+    <tr><td><code>occupation (P106)</code></td><td><a href="https://www.wikidata.org/wiki/Q37226">teacher (Q37226)</a></td></tr>
+    <tr><td><code>languages spoken (P1412)</code></td><td><a href="https://www.wikidata.org/wiki/Q9168">فارسی (Q9168)</a> · <a href="https://www.wikidata.org/wiki/Q13955">عربی (Q13955)</a> · <a href="https://www.wikidata.org/wiki/Q1860">انگلیسی (Q1860)</a></td></tr>
+    <tr><td><code>official website (P856)</code></td><td><code>https://yaserbakhtiar.tr/</code></td></tr>
+    <tr><td><code>different from (P1889)</code></td><td><a href="https://www.wikidata.org/wiki/Q6672364">یاس (Q6672364)</a></td></tr>
+  </tbody>
+</table>
+</div>
+<p><code>different from (P1889)</code> دقیقاً همان چیزی است که ابهام گوگل را کم می‌کند: «این آیتم با آن یکی فرق دارد، هرچند ممکن است اشتباه گرفته شود». این را حتماً اضافه کنید.</p>
+
+<h3>چیزهایی که بهتر است اضافه نکنید</h3>
+<ul>
+  <li><code>religion or worldview (P140)</code> — برای افراد زنده حساس است؛ فقط اگر خودشان بخواهند.</li>
+  <li><code>educated at</code> برای «معهد الحجاز» — آیتمی در ویکی‌داده ندارد.</li>
+  <li><code>P569</code> و <code>P19</code> — اگر نمی‌خواهید تاریخ و محل تولد عمومی شود، خالی بگذارید؛ برای ساخت آیتم لازم نیستند.</li>
+</ul>
+
+<h2>۵) منابع</h2>
+<p>برای هر اظهارت، کنارش <strong>+ add reference</strong> را بزنید. برای افراد زنده، اظهارت بی‌منبع زودتر پاک می‌شوند.</p>
+<ul>
+  <li>تاریخ و محل تولد و شغل‌ها: <code>stated in</code> → <code>official website</code> با مقدار <code>https://yaserbakhtiar.tr/</code>.</li>
+  <li>تلاوت و حضور رسانه‌ای: ویدیوی کانال رسمی شبکهٔ الریان (برنامهٔ «مسابقة نور على نور») — به‌عنوان منبع مستقل، بهتر از سایت شخصی است.</li>
+  <li><code>educated at</code>: صفحهٔ دانشگاه لوسیل.</li>
+</ul>
+
+<h2>۶) بعد از ساخت</h2>
+<ol>
+  <li>QID را به من بدهید تا در سه صفحهٔ سایت، داخل <code>Person</code>، این خط اضافه شود: <code>"sameAs"</code> همراه با نشانی آیتم. حلقه بسته می‌شود: سایت → ویکی‌داده → سایت.</li>
+  <li>در صفحهٔ بحث آیتم یک خط بنویسید که این شخص با خوانندهٔ ایرانی (Q6672364) متفاوت است.</li>
+  <li>اگر مقالهٔ ویکی‌پدیا ساختید، در بخش <strong>Sitelinks</strong> آیتم، پیوند <code>fa</code> را اضافه کنید. این تنها چیزی است که آیتم را واقعاً از حذف نجات می‌دهد.</li>
+</ol>
+
+<h2>۷) اگر نامزد حذف شد</h2>
+<p>در بحث حذف، به معیار دوم <a href="https://www.wikidata.org/wiki/Wikidata:Notability">Wikidata:Notability</a> استناد کنید و منبع مستقل را نشان دهید. اگر منبع کافی نیست، بگذارید حذف شود و بعد از انتشار یک گزارش خبری یا کتاب، دوباره بسازید. آیتم حذف‌شده در نهایت به نفع شما نیست.</p>
+
+<h2>۸) اثر واقعی‌اش</h2>
+<p>ویکی‌داده به‌خودی‌خود سایت را بالا نمی‌آورد؛ به گوگل و مدل‌های زبانی می‌گوید دو موجودیت جدا با نام‌های نزدیک وجود دارد. اثرش تدریجی و غیرقطعی است. به ترتیب اثر:</p>
+<ol>
+  <li>مقالهٔ ویکی‌پدیا با منابع مستقل</li>
+  <li>لینک از سایت‌های خبری افغانستان و قطر با نام کامل</li>
+  <li>تأیید Search Console و ثبت <code>sitemap.xml</code></li>
+  <li>آیتم ویکی‌داده</li>
+</ol>
+
+<h2>واژه‌نامهٔ کوتاه</h2>
+<div class="wrap-table">
+<table>
+  <thead><tr><th>اصطلاح</th><th>معنی</th></tr></thead>
+  <tbody>
+    <tr><td>Item</td><td>یک ردیف در ویکی‌داده، با شناسهٔ <code>Q…</code></td></tr>
+    <tr><td>Label</td><td>نام کوتاه و رایج (یکتا نیست)</td></tr>
+    <tr><td>Description</td><td>عبارت کوتاه برای تفکیک از نام‌های مشابه</td></tr>
+    <tr><td>Alias</td><td>نام دیگر؛ برای جستجو استفاده می‌شود</td></tr>
+    <tr><td>Statement</td><td>یک ادعا: «ویژگی → مقدار»</td></tr>
+    <tr><td>Reference</td><td>منبعی که ادعا را پشتیبانی می‌کند</td></tr>
+    <tr><td>Sitelink</td><td>پیوند به صفحه‌ای در ویکی‌پدیا یا پروژه‌های خواهر</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>تمامی حقوق محفوظ است © ۲۰۲۶ | یاسر بختیار</span><a class="to-top" href="index.html" aria-label="بالای صفحه" title="بالای صفحه">بازگشت به سایت</a></div></footer>
+</body>
+</html>

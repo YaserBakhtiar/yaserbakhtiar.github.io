@@ -36,13 +36,14 @@
     }
   });
 
+  let selected;
+  let keepPaneOnLanguageChange = false;
   const resume = document.querySelector('.resume-layout');
+  if (resume) {
   const tablist = resume.querySelector('.resume-nav');
   const tabs = [...tablist.querySelectorAll('a')];
   const panels = new Map([...resume.querySelectorAll('[data-pane]')].map(panel => [panel.id, panel]));
   const layout = window.matchMedia('(max-width:56rem)');
-  let selected;
-  let keepPaneOnLanguageChange = false;
   function setOrientation() {
     tablist.setAttribute('aria-orientation', layout.matches ? 'horizontal' : 'vertical');
   }
@@ -118,6 +119,8 @@
       resumeReadingPosition();
     }
   });
+
+  }
 
   const reveal = [...document.querySelectorAll('#projects > .wrap, #about > .wrap, #contact > .wrap')];
   for (const el of reveal) el.classList.add('reveal');
