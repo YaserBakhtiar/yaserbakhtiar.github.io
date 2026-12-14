@@ -289,6 +289,17 @@
     </script>
     <script src="../assets/site.js?v=20261202" defer></script>
     <link rel="stylesheet" href="../assets/site.css?v=20261209">
+    <style>
+      .vocation-roles { text-wrap: balance; }
+      .vocation-roles > span { white-space: nowrap; }
+      .vocation-separator { margin-inline: .16em; }
+      @media (44rem < width <= 62rem) {
+        .vocation.vocation-roles { font-size: clamp(.81rem, calc(2.4vw - .25rem), 1.2rem); }
+      }
+      @media (max-width: 44rem) {
+        .vocation.vocation-roles { font-size: clamp(.8rem, 3.5vw, 1.3rem); }
+      }
+    </style>
     </head>
 
 
@@ -304,7 +315,7 @@
 <main id="main-content" tabindex="-1">
 <section class="hero" id="home"><div class="wrap hero-wrap">
   <div class="hero-title"><p class="name-latin" lang="en" dir="ltr">Yaser Bakhtiar</p>
-    <h1>ياسر بختيار</h1><p class="vocation">حافظ للقرآن وطالب وناشط اجتماعي</p></div>
+    <h1>ياسر بختيار</h1><p class="vocation vocation-roles"><span>حافظ القرآن الكريم</span> <span><span class="vocation-separator" aria-hidden="true">|</span> طالب جامعي</span> <span><span class="vocation-separator" aria-hidden="true">|</span> ناشط اجتماعي</span></p></div>
   <figure class="portrait">
       <div class="portrait-art">
         <div class="art-ground" aria-hidden="true"></div>
