@@ -297,9 +297,12 @@
     <style>
       .vocation-roles { text-wrap: balance; }
       .vocation-roles > span { white-space: nowrap; }
-      .vocation-separator { margin-inline: .22em; }
+      .vocation-separator { margin-inline: .16em; }
+      @media (44rem < width <= 62rem) {
+        .vocation.vocation-roles { font-size: clamp(.81rem, calc(2.4vw - .25rem), 1.2rem); }
+      }
       @media (max-width: 44rem) {
-        .vocation.vocation-roles { font-size: clamp(.84rem, 3.55vw, 1.3rem); }
+        .vocation.vocation-roles { font-size: clamp(.8rem, 3.5vw, 1.3rem); }
       }
     </style>
     </head>
